@@ -1,0 +1,379 @@
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Separator } from "@/components/ui/separator";
+import { Check, HeartHandshake, Users, CalendarClock, Dog, MapPin, ShieldCheck, Sparkles, ArrowRight, PhoneCall, Mail, Clock, Smile } from "lucide-react";
+import { motion } from "framer-motion";
+
+export default function WipplyLanding() {
+  const [email, setEmail] = useState("");
+
+  return (
+    <div className="min-h-screen bg-white text-gray-900">
+      {/* Nav */}
+      <header className="sticky top-0 z-40 backdrop-blur supports-[backdrop-filter]:bg-white/70 bg-white/80 border-b">
+        <nav className="max-w-6xl mx-auto flex items-center justify-between px-4 py-3">
+          <div className="flex items-center gap-2">
+            <div className="h-9 w-9 rounded-2xl bg-emerald-600 flex items-center justify-center text-white font-bold">W</div>
+            <span className="font-semibold tracking-tight">Wipply</span>
+            <Badge variant="secondary" className="ml-2">Non‑clinical</Badge>
+          </div>
+          <div className="hidden md:flex items-center gap-6 text-sm">
+            <a href="#how" className="hover:text-emerald-700">How it works</a>
+            <a href="#benefits" className="hover:text-emerald-700">Benefits</a>
+            <a href="#pricing" className="hover:text-emerald-700">Pricing</a>
+            <a href="#faq" className="hover:text-emerald-700">FAQ</a>
+          </div>
+          <div className="flex items-center gap-2">
+            <Button variant="ghost" className="hidden md:inline-flex" onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}>Contact</Button>
+            <Button className="bg-emerald-600 hover:bg-emerald-700" onClick={() => document.getElementById("get-started")?.scrollIntoView({ behavior: "smooth" })}>
+              Get started
+            </Button>
+          </div>
+        </nav>
+      </header>
+
+      {/* Hero */}
+      <section className="relative overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(16,185,129,0.12),transparent_50%)]"/>
+        <div className="max-w-6xl mx-auto px-4 py-16 md:py-24 grid md:grid-cols-2 gap-10 items-center">
+          <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+            <Badge className="bg-emerald-50 text-emerald-800 border border-emerald-200">For ages 70–85 • At home</Badge>
+            <h1 className="mt-4 text-4xl md:text-5xl font-bold leading-tight">
+              Weekly human connection, <span className="text-emerald-700">without leaving home.</span>
+            </h1>
+            <p className="mt-4 text-lg text-gray-600 max-w-prose">
+              Wipply pairs older adults with a trained <strong>Connection Guide</strong> for a 60‑minute guided visit and connects them to small <strong>community circles</strong> nearby—routine, dignity, and belonging without relocating to assisted living.
+            </p>
+            <div className="mt-6 flex flex-col sm:flex-row gap-3">
+              <Button className="bg-emerald-600 hover:bg-emerald-700" onClick={() => document.getElementById("get-started")?.scrollIntoView({ behavior: "smooth" })}>
+                Start a free intro call <ArrowRight className="ml-2 h-4 w-4"/>
+              </Button>
+              <Button variant="outline" onClick={() => document.getElementById("how")?.scrollIntoView({ behavior: "smooth" })}>
+                See how it works
+              </Button>
+            </div>
+            <div className="mt-6 flex flex-wrap items-center gap-4 text-sm text-gray-500">
+              <div className="flex items-center gap-2"><ShieldCheck className="h-4 w-4"/> Background‑checked Guides</div>
+              <div className="flex items-center gap-2"><Clock className="h-4 w-4"/> Reliable weekly rhythm</div>
+              <div className="flex items-center gap-2"><Smile className="h-4 w-4"/> Non‑clinical, human‑first</div>
+            </div>
+          </motion.div>
+
+          <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.1 }}>
+            <Card className="shadow-xl">
+              <CardHeader>
+                <CardTitle className="text-xl">What happens in a Guided Connection?</CardTitle>
+                <CardDescription>A consistent, structured hour designed for joy and belonging.</CardDescription>
+              </CardHeader>
+              <CardContent className="grid gap-4">
+                <div className="flex items-start gap-3">
+                  <HeartHandshake className="h-5 w-5 text-emerald-600 mt-0.5"/>
+                  <p><strong>Warm check‑in</strong> — simple prompts to share stories and set the tone.</p>
+                </div>
+                <div className="flex items-start gap-3">
+                  <Users className="h-5 w-5 text-emerald-600 mt-0.5"/>
+                  <p><strong>Interest‑based activity</strong> — light walks, music, puzzles, or local‑history chats.</p>
+                </div>
+                <div className="flex items-start gap-3">
+                  <CalendarClock className="h-5 w-5 text-emerald-600 mt-0.5"/>
+                  <p><strong>Plan the next visit</strong> — pick a theme and confirm the same time next week.</p>
+                </div>
+                <div className="flex items-start gap-3">
+                  <Dog className="h-5 w-5 text-emerald-600 mt-0.5"/>
+                  <p><strong>Optional</strong> — therapy‑animal days with certified partners.</p>
+                </div>
+              </CardContent>
+              <CardFooter className="text-sm text-gray-500">With consent, families receive a brief <em>Emotional Pulse</em> after each session.</CardFooter>
+            </Card>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Benefits */}
+      <section id="benefits" className="max-w-6xl mx-auto px-4 py-16">
+        <div className="text-center max-w-3xl mx-auto">
+          <h2 className="text-3xl md:text-4xl font-bold">Why families choose Wipply</h2>
+          <p className="mt-3 text-gray-600">Designed to be <strong>affordable</strong>, <strong>accountable</strong>, and <strong>dignified</strong>.</p>
+        </div>
+        <div className="mt-10 grid md:grid-cols-3 gap-6">
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2"><Sparkles className="h-5 w-5 text-emerald-600"/> Dignity first</CardTitle>
+              <CardDescription>We’re not caregivers; we’re connection‑builders.</CardDescription>
+            </CardHeader>
+            <CardContent className="text-sm text-gray-600">
+              <ul className="space-y-2">
+                <li className="flex gap-2"><Check className="h-4 w-4 text-emerald-600 mt-1"/> Human‑centered activities, never clinical tasks</li>
+                <li className="flex gap-2"><Check className="h-4 w-4 text-emerald-600 mt-1"/> Small community circles in trusted venues</li>
+                <li className="flex gap-2"><Check className="h-4 w-4 text-emerald-600 mt-1"/> Consistent Guide, same time weekly</li>
+              </ul>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2"><ShieldCheck className="h-5 w-5 text-emerald-600"/> Accountable</CardTitle>
+              <CardDescription>Clear expectations and transparency.</CardDescription>
+            </CardHeader>
+            <CardContent className="text-sm text-gray-600">
+              <ul className="space-y-2">
+                <li className="flex gap-2"><Check className="h-4 w-4 text-emerald-600 mt-1"/> Background‑checked, trained Guides</li>
+                <li className="flex gap-2"><Check className="h-4 w-4 text-emerald-600 mt-1"/> Post‑visit Emotional Pulse (with consent)</li>
+                <li className="flex gap-2"><Check className="h-4 w-4 text-emerald-600 mt-1"/> Easy rescheduling when life happens</li>
+              </ul>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2"><MapPin className="h-5 w-5 text-emerald-600"/> Community‑anchored</CardTitle>
+              <CardDescription>Belonging built locally.</CardDescription>
+            </CardHeader>
+            <CardContent className="text-sm text-gray-600">
+              <ul className="space-y-2">
+                <li className="flex gap-2"><Check className="h-4 w-4 text-emerald-600 mt-1"/> Circles at libraries, cafés, barbers, and parks</li>
+                <li className="flex gap-2"><Check className="h-4 w-4 text-emerald-600 mt-1"/> Therapy‑animal partners available</li>
+                <li className="flex gap-2"><Check className="h-4 w-4 text-emerald-600 mt-1"/> No relocation, no stigma</li>
+              </ul>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      <Separator/>
+
+      {/* How it works */}
+      <section id="how" className="max-w-6xl mx-auto px-4 py-16">
+        <div className="grid md:grid-cols-4 gap-6">
+          {[{
+            step: "1",
+            title: "Tell us about your person",
+            desc: "Hobbies, routines, mobility, and what lights them up."
+          }, {
+            step: "2",
+            title: "We match a Connection Guide",
+            desc: "Background‑checked, trained, and nearby."
+          }, {
+            step: "3",
+            title: "Set your weekly hour",
+            desc: "Same time each week for a reliable rhythm."
+          }, {
+            step: "4",
+            title: "Join a Wipply Circle",
+            desc: "Small groups in trusted community spaces."
+          }].map((s) => (
+            <Card key={s.step} className="rounded-2xl">
+              <CardHeader>
+                <Badge variant="outline">Step {s.step}</Badge>
+                <CardTitle className="mt-2 text-xl">{s.title}</CardTitle>
+                <CardDescription>{s.desc}</CardDescription>
+              </CardHeader>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      {/* Testimonials / Social proof */}
+      <section className="bg-gray-50 py-16">
+        <div className="max-w-6xl mx-auto px-4">
+          <div className="text-center max-w-3xl mx-auto">
+            <h2 className="text-3xl md:text-4xl font-bold">Stories from families</h2>
+            <p className="mt-3 text-gray-600">Short quotes you can replace with real pilot feedback.</p>
+          </div>
+          <div className="mt-10 grid md:grid-cols-3 gap-6">
+            {[`“Mom looks forward to Thursdays again. It’s simple, but it matters.”`,
+              `“The Emotional Pulse helps our family stay connected without medicalizing her day.”`,
+              `“It’s the right balance—human, consistent, and easy to schedule.”`].map((quote, i) => (
+              <Card key={i}>
+                <CardContent className="pt-6 text-gray-700">{quote}</CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Pricing */}
+      <section id="pricing" className="max-w-6xl mx-auto px-4 py-16">
+        <div className="text-center max-w-3xl mx-auto">
+          <h2 className="text-3xl md:text-4xl font-bold">Simple, transparent pricing</h2>
+          <p className="mt-3 text-gray-600">Pilot pricing — adjust anytime.</p>
+        </div>
+
+        <div className="mt-10 grid md:grid-cols-3 gap-6">
+          <Card className="border-emerald-200">
+            <CardHeader>
+              <CardTitle>Lite</CardTitle>
+              <CardDescription>Every other week</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="text-3xl font-bold">$189<span className="text-base font-normal text-gray-500">/mo</span></div>
+              <ul className="mt-4 space-y-2 text-sm text-gray-600">
+                <li className="flex gap-2"><Check className="h-4 w-4 text-emerald-600 mt-1"/> 2 Guided Connections / month</li>
+                <li className="flex gap-2"><Check className="h-4 w-4 text-emerald-600 mt-1"/> Optional Wipply Circle</li>
+                <li className="flex gap-2"><Check className="h-4 w-4 text-emerald-600 mt-1"/> Emotional Pulse summaries</li>
+              </ul>
+            </CardContent>
+            <CardFooter>
+              <Button className="w-full bg-emerald-600 hover:bg-emerald-700">Choose Lite</Button>
+            </CardFooter>
+          </Card>
+
+          <Card className="ring-2 ring-emerald-600 shadow-sm">
+            <CardHeader>
+              <div className="flex items-center justify-between">
+                <div>
+                  <CardTitle>Standard</CardTitle>
+                  <CardDescription>Our most popular</CardDescription>
+                </div>
+                <Badge className="bg-emerald-100 text-emerald-800 border border-emerald-200">Best value</Badge>
+              </div>
+            </CardHeader>
+            <CardContent>
+              <div className="text-3xl font-bold">$349<span className="text-base font-normal text-gray-500">/mo</span></div>
+              <ul className="mt-4 space-y-2 text-sm text-gray-600">
+                <li className="flex gap-2"><Check className="h-4 w-4 text-emerald-600 mt-1"/> 1 Guided Connection / week</li>
+                <li className="flex gap-2"><Check className="h-4 w-4 text-emerald-600 mt-1"/> Priority Guide matching</li>
+                <li className="flex gap-2"><Check className="h-4 w-4 text-emerald-600 mt-1"/> Circle placement + reminders</li>
+              </ul>
+            </CardContent>
+            <CardFooter>
+              <Button className="w-full bg-emerald-600 hover:bg-emerald-700">Choose Standard</Button>
+            </CardFooter>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle>Plus</CardTitle>
+              <CardDescription>For extra connection</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="text-3xl font-bold">$549<span className="text-base font-normal text-gray-500">/mo</span></div>
+              <ul className="mt-4 space-y-2 text-sm text-gray-600">
+                <li className="flex gap-2"><Check className="h-4 w-4 text-emerald-600 mt-1"/> 2 Guided Connections / week</li>
+                <li className="flex gap-2"><Check className="h-4 w-4 text-emerald-600 mt-1"/> Dedicated Guide team</li>
+                <li className="flex gap-2"><Check className="h-4 w-4 text-emerald-600 mt-1"/> Quarterly family check‑in</li>
+              </ul>
+            </CardContent>
+            <CardFooter>
+              <Button className="w-full" variant="outline">Talk to us</Button>
+            </CardFooter>
+          </Card>
+        </div>
+
+        <p className="mt-6 text-center text-xs text-gray-500">Therapy‑animal days and transportation to circles are add‑ons. Cancel anytime.</p>
+      </section>
+
+      {/* CTA / Email capture */}
+      <section id="get-started" className="bg-emerald-600 text-white py-16">
+        <div className="max-w-6xl mx-auto px-4 grid md:grid-cols-5 gap-8 items-center">
+          <div className="md:col-span-3">
+            <h3 className="text-3xl font-bold">Get a friendly 15‑minute intro call</h3>
+            <p className="mt-2 text-emerald-50">We’ll learn about your person and answer questions. No pressure.</p>
+          </div>
+          <div className="md:col-span-2">
+            <form onSubmit={(e) => e.preventDefault()} className="grid gap-3">
+              <Input type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} className="bg-white text-gray-900" required/>
+              <Button type="submit" className="bg-black hover:bg-gray-900">
+                Request a call
+              </Button>
+              <p className="text-xs text-emerald-100">Or reach us at <a href="mailto:hello@wipply.org" className="underline">hello@wipply.org</a></p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section id="faq" className="max-w-6xl mx-auto px-4 py-16">
+        <div className="grid md:grid-cols-2 gap-10">
+          <div>
+            <h3 className="text-3xl font-bold">Questions, answered</h3>
+            <p className="mt-3 text-gray-600">Clear and simple. Replace with your real policy details as you scale.</p>
+            <div className="mt-6 grid gap-3 text-sm text-gray-600">
+              <div className="flex items-center gap-2"><PhoneCall className="h-4 w-4"/> (734) 555‑0123</div>
+              <div className="flex items-center gap-2"><Mail className="h-4 w-4"/> hello@wipply.org</div>
+            </div>
+          </div>
+          <div>
+            <Accordion type="single" collapsible className="w-full">
+              <AccordionItem value="a1">
+                <AccordionTrigger>Are Connection Guides medical professionals?</AccordionTrigger>
+                <AccordionContent>No. Wipply is a non‑clinical service focused on social connection and belonging.</AccordionContent>
+              </AccordionItem>
+              <AccordionItem value="a2">
+                <AccordionTrigger>How do you vet and train Guides?</AccordionTrigger>
+                <AccordionContent>Background checks, reference checks, and training in safety, boundaries, and connection‑building.</AccordionContent>
+              </AccordionItem>
+              <AccordionItem value="a3">
+                <AccordionTrigger>Can I change or pause a plan?</AccordionTrigger>
+                <AccordionContent>Yes. Plans are month‑to‑month and you can switch or cancel anytime.</AccordionContent>
+              </AccordionItem>
+              <AccordionItem value="a4">
+                <AccordionTrigger>What if my person misses a visit?</AccordionTrigger>
+                <AccordionContent>We offer easy rescheduling and flexible make‑ups where available.</AccordionContent>
+              </AccordionItem>
+            </Accordion>
+          </div>
+        </div>
+      </section>
+
+      {/* Contact */}
+      <section id="contact" className="bg-gray-50 py-16">
+        <div className="max-w-4xl mx-auto px-4">
+          <Card className="shadow-sm">
+            <CardHeader>
+              <CardTitle>Contact us</CardTitle>
+              <CardDescription>Prefer email over forms? Write to <a className="underline" href="mailto:hello@wipply.org">hello@wipply.org</a>.</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <form className="grid md:grid-cols-2 gap-4">
+                <Input placeholder="Your name" />
+                <Input placeholder="Email" type="email" />
+                <Input placeholder="Phone (optional)" className="md:col-span-2" />
+                <Textarea placeholder="Tell us about your person" className="md:col-span-2 min-h-[120px]" />
+                <div className="md:col-span-2 flex items-center justify-between">
+                  <div className="text-xs text-gray-500">By submitting, you agree to our friendly terms & privacy.</div>
+                  <Button className="bg-emerald-600 hover:bg-emerald-700">Send</Button>
+                </div>
+              </form>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t">
+        <div className="max-w-6xl mx-auto px-4 py-10 text-sm text-gray-600 grid md:grid-cols-3 gap-6">
+          <div>
+            <div className="flex items-center gap-2 font-semibold"><div className="h-7 w-7 rounded-xl bg-emerald-600 text-white flex items-center justify-center">W</div> Wipply</div>
+            <p className="mt-3 max-w-xs">A non‑clinical connection platform bringing routine, dignity, and belonging to older adults—at home.</p>
+          </div>
+          <div className="grid grid-cols-2 gap-6">
+            <div>
+              <div className="font-semibold mb-2">Company</div>
+              <ul className="space-y-2">
+                <li><a href="#how" className="hover:text-emerald-700">How it works</a></li>
+                <li><a href="#pricing" className="hover:text-emerald-700">Pricing</a></li>
+                <li><a href="#faq" className="hover:text-emerald-700">FAQ</a></li>
+              </ul>
+            </div>
+            <div>
+              <div className="font-semibold mb-2">Legal</div>
+              <ul className="space-y-2">
+                <li><a className="hover:text-emerald-700" href="#">Privacy</a></li>
+                <li><a className="hover:text-emerald-700" href="#">Terms</a></li>
+                <li><a className="hover:text-emerald-700" href="#">Accessibility</a></li>
+              </ul>
+            </div>
+          </div>
+          <div className="md:text-right">
+            <div className="text-xs">© {new Date().getFullYear()} Wipply. All rights reserved.</div>
+            <div className="text-xs mt-2">Made with care in Ann Arbor, MI.</div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
